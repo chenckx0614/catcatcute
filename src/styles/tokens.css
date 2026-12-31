@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Apple HIG / iOS 27 Liquid Glass Design Tokens + MiSans Typography
+   - Strictly follows system prefers-color-scheme (NO manual theme toggle)
+   - Base vs Elevated tonal separation in Dark Mode
+   - Regular Liquid Glass variant with outer dark edge + inner specular bevels
+   - Concentric corner radii (inner = outer - padding)
+   - Full accessibility fallbacks: prefers-reduced-transparency, prefers-contrast,
+     prefers-reduced-motion
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Mandatory MiSans global font stack */
+  --font-sans: "MiSans", "MiSans VF", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* User-tunable Liquid Glass frost slider (0 = clearer, 0.5 = default regular, 1 = frosted) */
+  --glass-frost: 0.5;
+
+  /* Safe areas matching PRD (top ~10%, bottom ~12% visual breathing room) */
+  --safe-top: max(20px, env(safe-area-inset-top, 0px) + 14px);
+  --safe-bottom: max(24px, env(safe-area-inset-bottom, 0px) + 18px);
+  --safe-side: max(20px, env(safe-area-inset-right, 0px) + 16px);
+
+  /* Concentric Corner Radii */
+  --radius-pill: 999px;
+  --radius-capsule-outer: 24px;
+  --capsule-pad: 4px;
+  --radius-capsule-inner: 20px; /* outer (24) - pad (4) */
+
+  --radius-sheet-outer: 28px;
+  --sheet-pad: 14px;
+  --radius-sheet-inner: 14px; /* outer (28) - pad (14) */
+
+  /* Spring Physics Easing Curves */
+  --spring-snappy: cubic-bezier(0.32, 1.24, 0.48, 1);
+  --spring-gentle: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* ---------------- LIGHT MODE (Default Warm Cream Studio) ---------------- */
+  --canvas-bg-center: #f6f2ea;
+  --canvas-bg-mid: #efe9de;
+  --canvas-bg-edge: #e4ddd0;
+
+  /* Primary & secondary ink (> 4.5:1 / > 7:1 contrast on light regular glass) */
+  --ink-primary: #1a1816;
+  --ink-secondary: #4a4640;
+  --ink-muted: #5c5750;
+  --ink-on-accent: #ffffff;
+
+  /* Subtle warm accent (terracotta-amber harmonious with matte clay) */
+  --accent: #c66e38;
+  --accent-soft: rgba(198, 110, 56, 0.14);
+  --accent-strong: #b05c29;
+
+  /* Liquid Glass — Regular Variant (Light Mode)
+     Dynamically interpolates opacity & blur via --glass-frost (default 0.5) */
+  --glass-bg: rgba(252, 249, 244, calc(0.46 + var(--glass-frost) * 0.34));
+  --glass-bg-hover: rgba(255, 253, 249, calc(0.56 + var(--glass-frost) * 0.30));
+  --glass-blur: calc(16px + var(--glass-frost) * 14px);
+  --glass-sat: calc(165% + var(--glass-frost) * 30%);
+
+  /* iOS 27 Defined Structural Glass Edges (Dark outer hair-edge + Inner top highlight + bottom bevel) */
+  --glass-outer-edge: rgba(48, 40, 32, 0.14);
+  --glass-rim-top: rgba(255, 255, 255, 0.84);
+  --glass-rim-inner: rgba(255, 255, 255, 0.36);
+  --glass-rim-bottom: rgba(40, 32, 24, 0.08);
+  --glass-shadow-ambient: rgba(42, 34, 24, 0.11);
+  --glass-shadow-tight: rgba(42, 34, 24, 0.06);
+
+  /* Active Pill Indicator (Inside Segmented Capsule / Toolbar — solid/tinted, NOT nested glass) */
+  --thumb-bg: rgba(255, 254, 252, 0.92);
+  --thumb-edge: rgba(45, 37, 28, 0.08);
+  --thumb-shadow: 0 2px 8px rgba(40, 32, 24, 0.10), 0 0.5px 1px rgba(40, 32, 24, 0.08);
+
+  /* Elevated Sheet Surface (Popovers — distinct from base canvas; NO glass inside glass!) */
+  --elevated-bg: rgba(253, 251, 247, calc(0.76 + var(--glass-frost) * 0.18));
+  --elevated-card: rgba(242, 237, 229, 0.88);
+  --elevated-card-hover: rgba(235, 228, 217, 0.96);
+  --elevated-card-active: rgba(198, 110, 56, 0.14);
+  --elevated-divider: rgba(48, 40, 32, 0.09);
+
+  /* Opaque Accessibility Fallback Surface */
+  --opaque-surface: #f8f5ef;
+  --opaque-elevated: #ffffff;
+  --opaque-border: rgba(40, 34, 28, 0.22);
+}
+
+/* ---------------- DARK MODE (Automatic System Preference Only) ---------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Base Canvas: Receded calm obsidian-slate (distinct from Elevated panels) */
+    --canvas-bg-center: #1e2026;
+    --canvas-bg-mid: #17181d;
+    --canvas-bg-edge: #111216;
+
+    /* High-legibility semantic inks (>= 7:1 primary, >= 5.5:1 secondary) */
+    --ink-primary: #f5f3ef;
+    --ink-secondary: #c5c2bc;
+    --ink-muted: #9e9b94;
+    --ink-on-accent: #181412;
+
+    --accent: #e59a62;
+    --accent-soft: rgba(229, 154, 98, 0.18);
+    --accent-strong: #f0ab76;
+
+    /* Liquid Glass — Regular Variant (Dark Mode)
+       Inverted luminance: absorbs deep ambient tone while keeping crisp dimmed specular edge */
+    --glass-bg: rgba(42, 44, 52, calc(0.48 + var(--glass-frost) * 0.34));
+    --glass-bg-hover: rgba(54, 57, 67, calc(0.56 + var(--glass-frost) * 0.30));
+
+    --glass-outer-edge: rgba(0, 0, 0, 0.52);
+    --glass-rim-top: rgba(255, 255, 255, 0.20);
+    --glass-rim-inner: rgba(255, 255, 255, 0.09);
+    --glass-rim-bottom: rgba(0, 0, 0, 0.34);
+    --glass-shadow-ambient: rgba(0, 0, 0, 0.44);
+    --glass-shadow-tight: rgba(0, 0, 0, 0.28);
+
+    --thumb-bg: rgba(255, 255, 255, 0.16);
+    --thumb-edge: rgba(255, 255, 255, 0.12);
+    --thumb-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+
+    /* Elevated Popover Surface: subtly lighter than Base canvas for clear z-depth */
+    --elevated-bg: rgba(38, 40, 48, calc(0.80 + var(--glass-frost) * 0.16));
+    --elevated-card: rgba(53, 56, 66, 0.92);
+    --elevated-card-hover: rgba(65, 69, 82, 0.96);
+    --elevated-card-active: rgba(229, 154, 98, 0.20);
+    --elevated-divider: rgba(255, 255, 255, 0.09);
+
+    --opaque-surface: #25272f;
+    --opaque-elevated: #2e313b;
+    --opaque-border: rgba(255, 255, 255, 0.20);
+  }
+}
+
+/* ---------------- ACCESSIBILITY: Reduce Transparency ---------------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: var(--opaque-surface);
+    --glass-bg-hover: var(--opaque-elevated);
+    --elevated-bg: var(--opaque-elevated);
+    --glass-blur: 0px;
+    --glass-sat: 100%;
+    --glass-outer-edge: var(--opaque-border);
+  }
+}
+
+/* ---------------- ACCESSIBILITY: Increase Contrast ---------------- */
+@media (prefers-contrast: more) {
+  :root {
+    --glass-outer-edge: currentColor;
+    --glass-bg: var(--opaque-surface);
+    --elevated-bg: var(--opaque-elevated);
+  }
+}
+
+/* ---------------- ACCESSIBILITY: Reduce Motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spring-snappy: ease-out;
+    --spring-gentle: ease-out;
+  }
+}
