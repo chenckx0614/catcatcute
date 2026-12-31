@@ -2,12 +2,14 @@ import type { AmbientSoundId, AudioSettings } from '../types';
 
 type CatVoiceClip = 'meow_cute' | 'meow_soft' | 'meow_playful' | 'purr_loop' | 'purr_pet';
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const CLIP_URLS: Record<CatVoiceClip, string> = {
-  meow_cute: '/sounds/meow_cute.mp3',
-  meow_soft: '/sounds/meow_soft.ogg',
-  meow_playful: '/sounds/meow_playful.mp3',
-  purr_loop: '/sounds/purr_loop.mp3',
-  purr_pet: '/sounds/purr_pet.mp3',
+  meow_cute: `${BASE_URL}sounds/meow_cute.mp3`,
+  meow_soft: `${BASE_URL}sounds/meow_soft.ogg`,
+  meow_playful: `${BASE_URL}sounds/meow_playful.mp3`,
+  purr_loop: `${BASE_URL}sounds/purr_loop.mp3`,
+  purr_pet: `${BASE_URL}sounds/purr_pet.mp3`,
 };
 
 /**

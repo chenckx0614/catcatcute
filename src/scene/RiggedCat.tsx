@@ -31,7 +31,7 @@ export interface RiggedCatProps {
 }
 
 const TARGET_CAT_HEIGHT = 1.62;
-const CLAY_CAT_MODEL_PATH = '/models/clay_cat_hd.glb';
+const CLAY_CAT_MODEL_PATH = `${import.meta.env.BASE_URL}models/clay_cat_hd.glb`;
 
 const _qTarget = new THREE.Quaternion();
 const _vTarget = new THREE.Vector3();

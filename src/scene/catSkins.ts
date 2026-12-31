@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import type { CatModelId, CatModelPreset, CatSkinId, CatSkinPreset } from '../types';
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 export const CAT_MODELS: CatModelPreset[] = [
   {
     id: 'clay_toon',
     name: '黏土手办猫',
     subtitle: '卡通圆脸 · 5 套花色',
-    modelPath: '/models/clay_cat_hd.glb',
+    modelPath: `${BASE_URL}models/clay_cat_hd.glb`,
     renderer: 'clay',
     targetHeight: 1.62,
     swatchColors: ['#E69F58', '#F8DFC0', '#4E8573'],
@@ -16,7 +18,7 @@ export const CAT_MODELS: CatModelPreset[] = [
     id: 'kitten',
     name: '软萌橘幼猫',
     subtitle: '写实幼猫 · 绒毛虎斑',
-    modelPath: '/models/cat_kitten.glb',
+    modelPath: `${BASE_URL}models/cat_kitten.glb`,
     renderer: 'anima',
     targetHeight: 1.44,
     swatchColors: ['#E69B4F', '#F7DAB0', '#BA6828'],
@@ -26,7 +28,7 @@ export const CAT_MODELS: CatModelPreset[] = [
     id: 'persian',
     name: '蓬松蓝波斯',
     subtitle: '写实波斯 · 圆润长毛',
-    modelPath: '/models/cat_persian.glb',
+    modelPath: `${BASE_URL}models/cat_persian.glb`,
     renderer: 'anima',
     targetHeight: 1.54,
     swatchColors: ['#9DA4AD', '#D4D9DF', '#6F7782'],
@@ -36,7 +38,7 @@ export const CAT_MODELS: CatModelPreset[] = [
     id: 'siamese',
     name: '优雅重点暹罗',
     subtitle: '写实暹罗 · 纤细优雅',
-    modelPath: '/models/cat_siamese.glb',
+    modelPath: `${BASE_URL}models/cat_siamese.glb`,
     renderer: 'anima',
     targetHeight: 1.58,
     swatchColors: ['#EFE4D2', '#4F3A30', '#7BAAD4'],
