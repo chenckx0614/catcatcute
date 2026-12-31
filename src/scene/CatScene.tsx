@@ -8,6 +8,7 @@ import { RiggedCat } from './RiggedCat';
 import { AnimaCat } from './AnimaCat';
 import { getModelPreset } from './catSkins';
 import { DriedFishProp, EmoteBurstLayer, EmoteParticle, TeaserWand } from './InteractiveProps';
+import { CatLoaderOverlay } from '../components/CatLoaderOverlay';
 
 interface CatSceneProps {
   mode: AppMode;
@@ -175,7 +176,12 @@ export const CatScene: React.FC<CatSceneProps> = ({
   const teaserPosRef = useRef(new THREE.Vector3(0.45, 1.35, 1.12));
   const [particles, setParticles] = useState<EmoteParticle[]>([]);
   const [orbitLocked, setOrbitLocked] = useState<boolean>(false);
+  const [sceneReady, setSceneReady] = useState<boolean>(false);
   const nextParticleId = useRef(1);
+
+  const isMobile =
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
 
   const handleEmoteBurst = useCallback(
     (kind: 'heart' | 'sparkle' | 'angry', worldPos: THREE.Vector3) => {
@@ -204,8 +210,9 @@ export const CatScene: React.FC<CatSceneProps> = ({
     >
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{ fov: 34, near: 0.1, far: 40, position: [2.1, 1.9, 4.6] }}
+        onCreated={() => setSceneReady(true)}
         gl={{
           antialias: true,
           alpha: true,
@@ -290,7 +297,8 @@ export const CatScene: React.FC<CatSceneProps> = ({
           scale={5.4}
           blur={2.4}
           far={2.2}
-          resolution={512}
+          resolution={isMobile ? 256 : 512}
+          frames={1}
           color={isDark ? '#05060a' : '#5a4c3d'}
         />
 
@@ -345,6 +353,8 @@ export const CatScene: React.FC<CatSceneProps> = ({
           orbitLocked={orbitLocked}
         />
       </Canvas>
+
+      <CatLoaderOverlay modelName={modelPreset.name} sceneReady={sceneReady} />
     </div>
   );
 };
